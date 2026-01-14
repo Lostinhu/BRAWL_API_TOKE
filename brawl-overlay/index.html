@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overlay Troféus Brawl Stars</title>
+  <style>
+    body {
+      background: transparent;
+      color: #a74bcf;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 60px;
+      text-align: center;
+      margin: 0;
+      padding: 10px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #trophies {
+      text-shadow: 0 0 8px #a74bcf, 0 0 20px #7a3ad9;
+      display: inline-block;
+      padding: 10px 20px;
+      border: 3px solid #a74bcf;
+      border-radius: 20px;
+      animation: pulse 2s infinite alternate;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px #a74bcf; }
+      100% { box-shadow: 0 0 30px #7a3ad9; }
+    }
+  </style>
+</head>
+<body>
+  <div id="trophies">Carregando...</div>
+
+  <script>
+    const playerTag = '2RRQ8Q2YL'; // Coloque seu player tag aqui (sem #)
+    const apiUrl = `/api/trophies/${playerTag}`;
+
+    async function fetchTrophies() {
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        if (data.trophies !== undefined) {
+          document.getElementById('trophies').textContent = `🏆 ${data.trophies} TROFÉUS`;
+        } else {
+          document.getElementById('trophies').textContent = 'Erro API';
+        }
+      } catch {
+        document.getElementById('trophies').textContent = 'Erro API';
+      }
+    }
+
+    fetchTrophies();
+    setInterval(fetchTrophies, 20000); // Atualiza a cada 20 segundos
+  </script>
+</body>
+</html>
